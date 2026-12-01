@@ -1,0 +1,82 @@
+@{
+    var registering = ViewData["AuthMode"]?.ToString() == "register";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — eLearning</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/learning-ui.css" asp-append-version="true" />
+</head>
+<body class="auth-body">
+    <a class="skip-link" href="#auth-form">Skip to form</a>
+
+    <div class="auth-shell">
+        <aside class="auth-story">
+            <img class="auth-story-photo" src="~/img/carousel-2.jpg" alt="" />
+            <div class="auth-story-shade"></div>
+
+            <a class="learning-brand light" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="brand-symbol">
+                    <svg class="ui-icon"><use href="/img/ui-icons.svg#book" /></svg>
+                </span>
+                eLearning
+                <span class="brand-dot">
+                    .
+                </span>
+            </a>
+
+            <div class="auth-story-copy">
+                <span class="story-kicker"><span></span> LEARN. GROW. SHAPE YOUR FUTURE.</span>
+                <h2>Your next<br />step is <em>toward more.</em></h2>
+                <p>New knowledge opens new possibilities.<br />Start your learning journey with eLearning.</p>
+                <div class="story-tags">
+                    <span>Practical knowledge</span>
+                    <span>Your own pace</span>
+                    <span>New opportunities</span>
+                </div>
+            </div>
+
+            <div class="story-bottom">
+                <span class="story-line"></span>
+                <p>Big changes begin<br />with the desire to learn.</p>
+                <span class="story-page">01 / ∞</span>
+            </div>
+        </aside>
+
+        <main class="auth-main" id="auth-form">
+            <header class="auth-top">
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="quiet-link">← Home</a>
+                <span class="auth-top-caption">YOUR SPACE TO GROW</span>
+            </header>
+
+            <div class="auth-form-area">
+                <div class="auth-tabs" aria-label="Account">
+                    <a asp-area="" asp-controller="Account" asp-action="Login"
+                       class="@(!registering ? "active" : "")"
+                       aria-current="@(!registering ? "page" : null)">Sign In</a>
+                    <a asp-area="" asp-controller="Account" asp-action="Register"
+                       class="@(registering ? "active" : "")"
+                       aria-current="@(registering ? "page" : null)">Register</a>
+                </div>
+
+                @RenderBody()
+            </div>
+
+            <footer class="auth-footer">
+                <span>© @DateTime.UtcNow.Year eLearning</span>
+                <span>
+                    <svg class="ui-icon"><use href="/img/ui-icons.svg#shield" /></svg> Your data is protected
+                </span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="~/js/learning-ui.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
