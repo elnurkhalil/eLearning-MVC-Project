@@ -1,0 +1,105 @@
+@model eLearning_MVC.Models.Course
+<div class="col-lg-4 col-md-6">
+<article class="course-item bg-light h-100 d-flex flex-column">       
+    <div class="position-relative overflow-hidden course-image-wrap">
+            <img class="w-100" src="@Url.Content(Model.ImageUrl)" alt="@Model.Title">
+                <div class="course-image-actions">
+                    <a class="btn btn-primary btn-sm rounded-start" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.Id">
+                        Read More
+                    </a>
+                    <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Register">
+                        Join Now
+                    </a>
+                    <button class="btn btn-primary btn-sm rounded-end" type="button" onclick="document.getElementById('review-@Model.Id').showModal()">Review</button>
+                </div>
+        </div>
+        <div class="text-center p-4">
+            <h3>$@Model.Price.ToString("0.00")</h3>
+            <div class="text-primary">
+                @{
+                    var approvedReviews = Model.Reviews.Where(r => r.IsApproved).ToList();
+                    var reviewCount = approvedReviews.Count;
+                    var averageRating = reviewCount == 0 ? 0m : approvedReviews.Average(r => r.Stars);
+                }
+
+                <div class="mb-3">
+                    @for (var star = 1; star <= 5; star++)
+                    {
+                        var iconClass = averageRating >= star
+                            ? "fas fa-star"
+                            : averageRating >= star - 0.5m
+                                ? "fas fa-star-half-alt"
+                                : "far fa-star";
+
+                        <i class="@iconClass text-primary" aria-hidden="true"></i>
+                    }
+
+                    <small>
+                        @(reviewCount == 0 ? "No ratings yet" : $"{averageRating:0.##}/5")
+                        (@reviewCount)
+                    </small>
+                </div>
+            </div>
+            <h5>@Model.Title</h5><p>@Model.ShortDescription</p></div>
+            <div class="d-flex flex-wrap border-top text-center mt-auto">
+    <small class="flex-fill border-end px-2 py-2">
+        <i class="fas fa-user-tie text-primary me-2" aria-hidden="true"></i>
+        @(Model.Instructor?.Name ?? "No instructor assigned")
+    </small>
+    <small class="flex-fill border-end px-2 py-2">
+        <i class="fas fa-clock text-primary me-2" aria-hidden="true"></i>
+        @Model.Duration
+    </small>
+    <small class="flex-fill px-2 py-2">
+        <i class="fas fa-user text-primary me-2" aria-hidden="true"></i>
+        @Model.StudentCount Students
+    </small>
+</div>
+        <dialog id="review-@Model.Id" class="review-dialog" aria-labelledby="review-title-@Model.Id">
+            <button class="review-close" type="button" data-review-close aria-label="Close review">×</button>
+            <div class="review-content" data-review-content>
+                <span class="review-eyebrow">YOUR LEARNING EXPERIENCE</span>
+                <h3 id="review-title-@Model.Id">How was the course?</h3>
+                <p class="review-course-name">@Model.Title</p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form novalidate data-review-form asp-area="" asp-controller="Review" asp-action="Save" method="post">
+                        <input type="hidden" name="courseId" value="@Model.Id" />
+                        <fieldset class="review-rating-fieldset">
+                            <legend>Your rating</legend>
+                            <div class="review-stars" data-review-stars>
+                                @for (var star = 1; star <= 5; star++)
+                                {
+                                    <input class="review-star-input" type="radio" id="review-@Model.Id-star-@star" name="stars" value="@star" required />
+                                    <label class="review-star-label" for="review-@Model.Id-star-@star" data-star="@star" title="@star out of 5">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96Z" /></svg>
+                                        <span class="visually-hidden">@star @(star == 1 ? "star" : "stars") out of 5</span>
+                                    </label>
+                                }
+                            </div>
+                            <p class="review-rating-caption" data-rating-caption aria-live="polite">Choose your stars</p>
+                        </fieldset>
+                        <label class="review-message-label" for="review-message-@Model.Id">Your review</label>
+                        <textarea id="review-message-@Model.Id" class="form-control review-message" name="message" maxlength="1000" rows="4" placeholder="What did you learn? What stood out?" required></textarea>
+                        <div class="review-text-meta"><span>A few honest words can help the next learner.</span><span data-review-counter>0 / 1000</span></div>
+                        <div class="review-error" role="alert" data-review-error hidden></div>
+<button class="btn btn-primary review-submit" type="submit">
+    Submit <span aria-hidden="true">→</span>
+</button>                    </form>
+                }
+                else
+                {
+                    <p class="review-signin-note">Sign in to share your experience and rate this course.</p>
+                    <a class="btn btn-primary review-submit" asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">Sign in to review <span aria-hidden="true">→</span></a>
+                }
+            </div>
+            <div class="review-success" data-review-success hidden role="status" tabindex="-1">
+                <div class="review-success-icon" aria-hidden="true">✓</div>
+                <span class="review-eyebrow">THANK YOU FOR SHARING</span>
+                <h3>Review submitted.</h3>
+                <p data-review-success-message>Your review is waiting for approval.</p>
+                <button type="button" class="btn btn-primary review-submit" data-review-close>Back to learning →</button>
+            </div>
+        </dialog>
+    </article>
+</div>

@@ -1,0 +1,37 @@
+@model List<eLearning_MVC.Models.Testimonial>
+@if (Model.Any())
+{
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="text-center">
+                <h6 class="section-title bg-white text-center text-primary px-3">
+                    Testimonial
+                </h6>
+                <h1 class="mb-5">Our Students Say!</h1>
+            </div>
+
+            <div id="testimonials" class="owl-carousel testimonial-carousel position-relative">
+                @foreach (var testimonial in Model)
+                {
+                    var testimonialImage = string.IsNullOrWhiteSpace(testimonial.ImageUrl)
+                        ? "~/img/testimonial-1.jpg"
+                        : testimonial.ImageUrl;
+
+                    <div class="testimonial-item text-center">
+                        <img class="border rounded-circle p-2 mx-auto mb-3"
+                             src="@Url.Content(testimonialImage)"
+                             alt="@testimonial.ClientName"
+                             style="width: 80px; height: 80px; object-fit: cover;">
+
+                        <h5 class="mb-0">@testimonial.ClientName</h5>
+                        <p>@testimonial.Position</p>
+
+                        <div class="testimonial-text bg-light text-center p-4">
+                            <p class="mb-0">@testimonial.Message</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

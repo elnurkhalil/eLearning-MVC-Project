@@ -1,0 +1,33 @@
+@model IReadOnlyList<eLearning_MVC.Models.CourseCategory>
+@if (Model.Any())
+{
+    var hasCategoryMosaic = Model.Count >= 4;
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="section-title bg-white text-center text-primary px-3">Categories</h6>
+                <h1 class="mb-5">Courses Categories</h1>
+            </div>
+
+            <div class="category-mosaic @(hasCategoryMosaic ? "category-mosaic--full" : "category-mosaic--regular")">
+                @for (var index = 0; index < Model.Count; index++)
+                {
+                    var category = Model[index];
+                    var categoryImage = string.IsNullOrWhiteSpace(category.ImageUrl) ? "~/img/cat-1.jpg" : category.ImageUrl;
+                    <a class="category-tile @(index == 0 ? "category-tile--wide" : "") @(index == 3 ? "category-tile--tall" : "")"
+                       asp-controller="Courses"
+                       asp-action="Index"
+                       asp-route-categoryId="@category.Id"
+                       asp-fragment="courses">
+                        <img src="@Url.Content(categoryImage)" alt="@category.Name" />
+                        <span class="category-tile-caption">
+                            <strong>@category.Name</strong>
+                            <small>@category.Courses.Count Courses</small>
+                        </span>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+}
+
