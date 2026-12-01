@@ -1,0 +1,16 @@
+@model AdminContentViewModel
+@{ ViewData["Title"] = Model.Title; ViewData["AdminSection"] = Model.Section; }
+<div class="studio-heading"><div><span class="eyebrow">PLATFORM CONTENT</span><h1>@Model.Title<span>.</span></h1><p>Browse records from the database. Showing up to 100 entries.</p></div><a asp-action="Index" class="secondary-button">← Back to Overview</a></div>
+<section class="studio-card"><div class="card-heading"><div><h2>All Entries</h2><p>Entries shown: @Model.Items.Count</p></div><span class="mode-chip">View Only</span></div>
+@if(Model.Items.Count == 0)
+{
+    <div class="empty-state"><span class="empty-icon"><svg class="ui-icon"><use href="/img/ui-icons.svg#book" /></svg></span><h3>Nothing here yet</h3><p>There are no entries in this section yet.</p></div>
+}
+else
+{
+    <div class="studio-table-wrap"><table class="studio-table"><thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Status</th></tr></thead><tbody>
+    @foreach(var item in Model.Items)
+    {<tr><td>#@item.Id</td><td><strong>@item.Title</strong></td><td><span class="table-description">@item.Description</span></td><td><span class="status-pill @(item.IsActive ? "published" : "draft")">@(item.IsActive ? "Active" : "Hidden")</span></td></tr>}
+    </tbody></table></div>
+}
+</section>
