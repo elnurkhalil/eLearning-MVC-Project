@@ -1,0 +1,19 @@
+@model List<eLearning_MVC.Models.Course>
+@if (Model.Any())
+{
+    <div class="container-xxl py-5" id="popular-courses">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="section-title bg-white text-center text-primary px-3">Courses</h6>
+                <h1 class="mb-5">Popular Courses</h1>
+            </div>
+            <div class="row g-4 justify-content-center">
+                @foreach (var course in Model)
+                {
+                    <partial name="_CourseCard" model="course" />
+                }
+            </div>
+        </div>
+    </div>
+}
+

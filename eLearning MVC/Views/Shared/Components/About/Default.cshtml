@@ -1,0 +1,56 @@
+@model eLearning_MVC.Models.AboutSection?
+@if (Model != null)
+{
+    var aboutImage = string.IsNullOrWhiteSpace(Model.ImageUrl) ? "~/img/about.jpg" : Model.ImageUrl;
+    var aboutHighlights = Model.Highlights.OrderBy(h => h.SortOrder).Select(h => h.Text);
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <img class="img-fluid rounded about-section-image"
+                         src="@Url.Content(aboutImage)"
+                         alt="@Model.Title">
+                </div>
+
+                <div class="col-lg-6">
+                    @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
+                    {
+                        <h6 class="section-title bg-white text-start text-primary pe-3">
+                            @Model.Subtitle
+                        </h6>
+                    }
+
+                    <h1 class="mb-4">@Model.Title</h1>
+                    @if (!string.IsNullOrWhiteSpace(Model.Description))
+                    {
+                        <p class="mb-4">@Model.Description</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.SecondDescription))
+                    {
+                        <p class="mb-4">@Model.SecondDescription</p>
+                    }
+
+                    @if (aboutHighlights.Any())
+                    {
+                        <div class="row gy-2 gx-4 mb-4 about-highlights">
+                            @foreach (var highlight in aboutHighlights)
+                            {
+                                <div class="col-sm-6">
+                                    <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2" aria-hidden="true"></i>@highlight</p>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    
+                        <a class="btn btn-primary py-3 px-5 mt-2"
+                           asp-controller="Courses"
+                           asp-action="Index">
+                            Read More
+                        </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+

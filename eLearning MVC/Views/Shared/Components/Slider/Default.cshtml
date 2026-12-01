@@ -1,0 +1,52 @@
+@model List<eLearning_MVC.Models.HomeSlide>
+@if (Model.Any())
+{
+<div class="container-fluid p-0 mb-5">
+    <div class="owl-carousel header-carousel position-relative">
+        @if (Model.Any())
+        {
+            foreach (var slide in Model)
+            {
+                var slideImage = string.IsNullOrWhiteSpace(slide.ImageUrl) ? "~/img/carousel-1.jpg" : slide.ImageUrl;
+                <div class="owl-carousel-item position-relative">
+                    <img class="img-fluid"
+                         src="@Url.Content(slideImage)"
+                         alt="@slide.Title">
+
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
+                         style="background: rgba(24, 29, 56, .7);">
+                        <div class="container">
+                            <div class="row justify-content-start">
+                                <div class="col-sm-10 col-lg-8">
+                                    @if (!string.IsNullOrWhiteSpace(slide.Subtitle))
+                                    {
+                                        <h5 class="text-primary text-uppercase mb-3 animated slideInDown">
+                                            @slide.Subtitle
+                                        </h5>
+                                    }
+
+                                    <h1 class="display-3 text-white animated slideInDown">
+                                        @slide.Title
+                                    </h1>
+
+                                    @if (!string.IsNullOrWhiteSpace(slide.Description))
+                                    {
+                                        <p class="fs-5 text-white mb-4 pb-2">
+                                            @slide.Description
+                                        </p>
+                                    }
+
+                                    <a class="btn btn-primary py-3 px-5 me-2" asp-controller="Courses" asp-action="Index">Read More</a>
+                                    <a class="btn btn-light py-3 px-5" asp-controller="Account" asp-action="Register">Join Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+
+    </div>
+</div>
+
+}
