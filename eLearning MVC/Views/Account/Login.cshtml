@@ -1,0 +1,12 @@
+@model eLearning_MVC.ViewModels.LoginViewModel
+@{ Layout = "_AuthLayout"; ViewData["Title"] = "Sign In"; ViewData["AuthMode"] = "login"; }
+<div class="form-heading"><span class="eyebrow">WELCOME BACK</span><h1>Continue<br />your learning<span>?</span></h1><p>Sign in to discover new learning opportunities.</p></div>
+<form asp-area="" asp-controller="Account" asp-action="Login" method="post" novalidate class="learning-form">
+    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+    <div asp-validation-summary="All" class="form-errors" role="alert" tabindex="-1"></div>
+    <div class="field"><label asp-for="Email">Email</label><div class="field-input"><svg class="ui-icon"><use href="/img/ui-icons.svg#mail" /></svg><input asp-for="Email" type="email" autocomplete="username" placeholder="you@example.com" /></div></div>
+    <div class="field"><label asp-for="Password">Password</label><div class="field-input"><svg class="ui-icon"><use href="/img/ui-icons.svg#lock" /></svg><input asp-for="Password" autocomplete="current-password" placeholder="Enter your password" /><button type="button" class="password-toggle" data-password-toggle="Password" aria-label="Show password" aria-pressed="false"><svg class="ui-icon"><use href="/img/ui-icons.svg#eye" /></svg></button></div></div>
+    <label class="remember"><input asp-for="RememberMe" /><span>Remember me on this device</span></label>
+    <button class="primary-button full" type="submit">Sign In <svg class="ui-icon"><use href="/img/ui-icons.svg#arrow" /></svg></button>
+</form>
+<p class="form-switch">New to eLearning? <a asp-action="Register">Get started →</a></p>
