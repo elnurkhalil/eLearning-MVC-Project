@@ -1,0 +1,203 @@
+@{
+    var currentSection = ViewData["AdminSection"]?.ToString() ?? "overview";
+
+    var homeNavigation = new[]
+    {
+        (Key: "slides", Label: "Slider", Icon: "image", Controller: "Slides"),
+        (Key: "features", Label: "Feature Cards", Icon: "grid", Controller: "Features"),
+        (Key: "about", Label: "About Us", Icon: "image", Controller: "About"),
+        (Key: "categories", Label: "Categories", Icon: "grid", Controller: "Categories"),
+        (Key: "courses", Label: "Courses", Icon: "book", Controller: "Courses"),
+        (Key: "instructors", Label: "Instructors", Icon: "users", Controller: "Instructors"),
+        (Key: "reviews", Label: "Testimonials", Icon: "message", Controller: "Testimonials"),
+        (Key: "contact", Label: "Contact", Icon: "message", Controller: "Contact")
+    };
+
+    var accountName = User.Identity?.Name ?? "Administrator";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — eLearning Studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap"
+          rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/learning-ui.css"
+          asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/review-experience.css" asp-append-version="true" />
+</head>
+
+<body class="studio-body">
+    <a class="skip-link" href="#studio-main">Skip to content</a>
+
+    <button class="sidebar-backdrop"
+            type="button"
+            data-close-sidebar
+            aria-label="Close menu"
+            hidden>
+    </button>
+
+    <aside class="studio-sidebar" id="studio-sidebar">
+        <a class="learning-brand light"
+           asp-area="Admin"
+           asp-controller="Home"
+           asp-action="Index">
+            <span class="brand-symbol">
+                <svg class="ui-icon">
+                    <use href="/img/ui-icons.svg#book" />
+                </svg>
+            </span>
+            eLearning<span class="brand-dot">.</span>
+        </a>
+
+        <div class="studio-workspace">
+            <span class="workspace-mark">eL</span>
+            <div>
+                <strong>Learning Studio</strong>
+                <small>Admin Panel</small>
+            </div>
+            <span class="workspace-dot"></span>
+        </div>
+
+        <span class="nav-caption">WORKSPACE</span>
+
+        <nav class="studio-navigation" aria-label="Administration">
+            <a class="studio-nav-link studio-overview-link @(currentSection == "overview" ? "active" : "")"
+               asp-area="Admin"
+               asp-controller="Home"
+               asp-action="Index"
+               aria-current="@(currentSection == "overview" ? "page" : null)">
+                <svg class="ui-icon"><use href="/img/ui-icons.svg#grid" /></svg>
+                Overview
+                <span class="nav-active-dot"></span>
+            </a>
+
+            @foreach (var item in homeNavigation)
+            {
+                <a class="studio-nav-link @(currentSection == item.Key ? "active" : "")" asp-area="Admin" asp-controller="@item.Controller" asp-action="Index">@item.Label</a>
+            }
+        </nav>
+
+        <div class="sidebar-note">
+            <span class="note-icon">✦</span>
+            <h3>Knowledge changes the world.</h3>
+            <p>
+                You are creating a place<br />
+                where learning becomes more accessible.
+            </p>
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Index">
+                View Website
+                <svg class="ui-icon">
+                    <use href="/img/ui-icons.svg#arrow" />
+                </svg>
+            </a>
+        </div>
+
+        <form novalidate asp-area=""
+              asp-controller="Account"
+              asp-action="Logout"
+              method="post"
+              class="sidebar-logout">
+            <button type="submit">
+                <svg class="ui-icon">
+                    <use href="/img/ui-icons.svg#logout" />
+                </svg>
+                Sign Out
+            </button>
+        </form>
+    </aside>
+
+    <div class="studio-page">
+        <header class="studio-topbar">
+            <div class="topbar-left">
+                <button type="button"
+                        class="icon-button mobile-menu-button"
+                        data-toggle-sidebar
+                        aria-expanded="false"
+                        aria-controls="studio-sidebar"
+                        aria-label="Open menu">
+                    <svg class="ui-icon">
+                        <use href="/img/ui-icons.svg#menu" />
+                    </svg>
+                </button>
+
+                <span class="breadcrumb-muted">Workspace</span>
+                <span class="breadcrumb-slash">/</span>
+                <strong>@ViewData["Title"]</strong>
+            </div>
+
+            <div class="topbar-right">
+                <a class="visit-site"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Open Website
+                    <svg class="ui-icon">
+                        <use href="/img/ui-icons.svg#arrow" />
+                    </svg>
+                </a>
+
+                <span class="profile-avatar" title="@accountName">
+                    @(string.IsNullOrEmpty(accountName)
+                        ? "A"
+                        : accountName[..1].ToUpperInvariant())
+                </span>
+            </div>
+        </header>
+
+        <main class="studio-main" id="studio-main">
+            @RenderBody()
+        </main>
+
+        <footer class="studio-footer">
+            <span>© @DateTime.UtcNow.Year eLearning Studio</span>
+            <span>
+                <svg class="ui-icon">
+                    <use href="/img/ui-icons.svg#shield" />
+                </svg>
+                Administrator access only
+            </span>
+        </footer>
+    </div>
+
+    <div class="confirm-dialog-backdrop" data-confirm-dialog hidden>
+        <section class="confirm-dialog"
+                 role="alertdialog"
+                 aria-modal="true"
+                 aria-labelledby="confirm-dialog-title"
+                 aria-describedby="confirm-dialog-message"
+                 tabindex="-1">
+            <div class="confirm-dialog-icon" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4h8v2" />
+                    <path d="m19 6-1 14H6L5 6" />
+                    <path d="M10 11v5M14 11v5" />
+                </svg>
+            </div>
+            <span class="eyebrow">CONFIRM ACTION</span>
+            <h2 id="confirm-dialog-title">Delete this item?</h2>
+            <p id="confirm-dialog-message" data-confirm-dialog-message>This action cannot be undone.</p>
+            <div class="confirm-dialog-actions">
+                <button type="button" class="secondary-button" data-confirm-cancel>Cancel</button>
+                <button type="button" class="danger-button" data-confirm-accept>Delete</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="~/js/learning-ui.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
