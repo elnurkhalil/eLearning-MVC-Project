@@ -1,0 +1,32 @@
+@model List<eLearning_MVC.Models.CourseReview>
+@{
+    ViewData["Title"] = "Review moderation";
+    ViewData["AdminSection"] = "reviews";
+    var status = ViewData["Status"]?.ToString() ?? "all";
+}
+<div class="studio-heading"><div><span class="eyebrow">STUDENT VOICES</span><h1>Review moderation<span>.</span></h1><p>Approve a review before it appears on the website or affects a course rating.</p></div></div>
+@if (TempData["ReviewNotice"] is string notice) { <div class="alert alert-success" role="status">@notice</div> }
+<nav class="review-queue-tabs" aria-label="Filter reviews">
+    <a asp-action="Index" asp-route-status="all" class="@(status == "all" ? "active" : "")">All reviews</a>
+    <a asp-action="Index" asp-route-status="pending" class="@(status == "pending" ? "active" : "")">Awaiting approval <span>@ViewData["PendingCount"]</span></a>
+    <a asp-action="Index" asp-route-status="approved" class="@(status == "approved" ? "active" : "")">Approved <span>@ViewData["ApprovedCount"]</span></a>
+</nav>
+<div class="card p-3">
+@if (Model.Count == 0) { <div class="empty-state"><h3>Nothing to review here.</h3><p>New student reviews will appear in the approval queue.</p></div> }
+else {
+<div class="table-responsive"><table class="table align-middle review-admin-table"><thead><tr><th>Student</th><th>Course & rating</th><th>Review</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+@foreach (var review in Model)
+{
+<tr><td><div class="review-student"><img src="@Url.Content(review.User.PhotoUrl ?? "~/img/testimonial-1.jpg")" alt="" width="44" height="44" /><div><strong>@review.User.FullName</strong><small>@review.User.Email</small></div></div></td>
+<td><strong>@review.Course.Title</strong><div class="review-admin-rating"><span aria-hidden="true">★</span> @review.Stars.ToString("0.##") / 5</div></td>
+<td class="review-admin-message">@review.Message</td>
+<td><span class="review-status @(review.IsApproved ? "approved" : "pending")">@(review.IsApproved ? "Approved" : "Awaiting approval")</span></td>
+<td><div class="review-admin-actions">
+@if (!review.IsApproved) { <form asp-action="Approve" asp-route-id="@review.Id" method="post"><button type="submit" class="btn btn-primary btn-sm">Approve</button></form> }
+else { <form asp-action="Hide" asp-route-id="@review.Id" method="post"><button type="submit" class="btn btn-outline-secondary btn-sm">Hide</button></form> }
+<form asp-action="Delete" asp-route-id="@review.Id" method="post" data-confirm-delete data-confirm-message="Delete this student review? It will also be removed from the course rating."><button type="submit" class="btn btn-outline-danger btn-sm">Delete</button></form>
+</div></td></tr>
+}
+</tbody></table></div>
+}
+</div>

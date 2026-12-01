@@ -1,0 +1,63 @@
+@model eLearning_MVC.Models.Instructor
+
+@{
+    var isEdit = Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Edit Instructor" : "New Instructor";
+}
+
+<div class="container-fluid">
+    <div class="studio-heading admin-page-heading">
+        <div>
+            <span class="eyebrow">CONTENT MANAGEMENT</span>
+            <h1>@ViewData["Title"]<span>.</span></h1>
+            <p>Complete the fields and save your changes to publish them on the website.</p>
+        </div>
+        <a asp-area="Admin" asp-controller="Instructors" asp-action="Index" class="secondary-button">← Back to Instructors</a>
+    </div>
+    <div class="card admin-form-card">
+        <div class="card-body">
+            <form novalidate class="admin-form" asp-area="Admin" asp-controller="Instructors" asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">Name</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Position" class="form-label">Position</label>
+                    <input asp-for="Position" class="form-control" />
+                    <span asp-validation-for="Position" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ImageFile" class="form-label">Photo</label>
+                    <input asp-for="ImageFile" required="@(Model.Id == 0)" type="file" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" />
+                    <span asp-validation-for="ImageFile" class="text-danger"></span>
+                    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                    {
+                        <img src="@Url.Content(Model.ImageUrl)" alt="Current photo" class="mt-2 rounded-circle" style="width:100px;height:100px;object-fit:cover;" />
+                    }
+                    <div class="form-text">JPG, PNG, WEBP, or GIF. Maximum file size: 5 MB.</div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="SortOrder" class="form-label">Display Order</label>
+                    <input asp-for="SortOrder" type="number" class="form-control" />
+                </div>
+                <div class="form-check mb-4">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">Visible on website</label>
+                </div>
+                <div class="admin-form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a asp-area="Admin" asp-controller="Instructors" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    
+}

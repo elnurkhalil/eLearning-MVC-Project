@@ -1,0 +1,69 @@
+@model List<HomeSlide>
+
+@{
+    ViewData["Title"] = "Homepage Slides";
+    ViewData["AdminSection"] = "slides";
+}
+
+<div class="studio-heading">
+    <div>
+        <span class="eyebrow">HOME</span>
+        <h1>Homepage Slides<span>.</span></h1>
+        <p>Add, edit, and hide homepage slides.</p>
+    </div>
+    <a asp-action="Create" class="primary-button">Add Slide</a>
+</div>
+
+<section class="studio-card">
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <span class="empty-icon">
+                <svg class="ui-icon"><use href="/img/ui-icons.svg#image" /></svg>
+            </span>
+            <h3>No slides yet</h3>
+            <p>Add your first slide to configure the top section of the homepage.</p>
+        </div>
+    }
+    else
+    {
+        <div class="studio-table-wrap">
+            <table class="studio-table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Title</th>
+                        <th>Order</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var slide in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(slide.ImageUrl))
+                                {
+                                    <img src="@Url.Content(slide.ImageUrl)"
+                                         alt="" style="width:90px;height:55px;object-fit:cover;border-radius:8px" />
+                                }
+                            </td>
+                            <td>@slide.Title</td>
+                            <td>@slide.SortOrder</td>
+                            <td>@(slide.IsActive ? "Active" : "Hidden")</td>
+                            <td class="studio-table-actions">
+                                <a asp-action="Edit" asp-route-id="@slide.Id" class="table-action-edit">Edit</a>
+                                <form novalidate asp-action="Delete" asp-route-id="@slide.Id" method="post"
+                                      data-confirm-delete data-confirm-message="Delete this slide?">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="table-action-delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

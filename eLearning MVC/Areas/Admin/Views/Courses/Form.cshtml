@@ -1,0 +1,167 @@
+@model eLearning_MVC.Models.Course
+
+@{
+    var isEdit = Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Edit Course" : "New Course";
+}
+
+<div class="container-fluid">
+    <div class="studio-heading admin-page-heading">
+        <div>
+            <span class="eyebrow">CONTENT MANAGEMENT</span>
+            <h1>@ViewData["Title"]<span>.</span></h1>
+            <p>Complete the fields and save your changes to publish them on the website.</p>
+        </div>
+        <a asp-area="Admin" asp-controller="Courses" asp-action="Index" class="secondary-button">← Back to Courses</a>
+    </div>
+
+    <div class="card admin-form-card">
+        <div class="card-body">
+            <form novalidate class="admin-form" asp-area="Admin"
+                  asp-controller="Courses"
+                  asp-action="@(isEdit ? "Edit" : "Create")"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label">Course Title</label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ImageFile" class="form-label">Course Image</label>
+                    <input asp-for="ImageFile" required="@(Model.Id == 0)" type="file" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" />
+                    <span asp-validation-for="ImageFile" class="text-danger"></span>
+                    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                    {
+                        <img src="@Url.Content(Model.ImageUrl)" alt="Current image" class="mt-2" style="max-width: 320px; max-height: 180px; object-fit: cover;" />
+                    }
+                    <div class="form-text">JPG, PNG, WEBP, or GIF. Maximum file size: 5 MB.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" id="category-select-label" class="form-label">Category</label>
+                    <div class="admin-select" data-custom-select>
+                        <select asp-for="CategoryId"
+                                asp-items="ViewBag.Categories"
+                                class="form-select admin-select-source"
+                                tabindex="-1"
+                                aria-hidden="true">
+                            <option value="">Select a category</option>
+                        </select>
+                        <button type="button"
+                                class="admin-select-trigger"
+                                role="combobox"
+                                aria-labelledby="category-select-label"
+                                aria-haspopup="listbox"
+                                aria-expanded="false"
+                                aria-controls="category-select-options">
+                            <span data-select-value></span>
+                            <span class="admin-select-caret" aria-hidden="true"></span>
+                        </button>
+                        <div class="admin-select-menu"
+                             id="category-select-options"
+                             role="listbox"
+                             tabindex="-1"
+                             hidden></div>
+                    </div>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="InstructorId" id="instructor-select-label" class="form-label">Instructor</label>
+                    <div class="admin-select" data-custom-select>
+                        <select asp-for="InstructorId"
+                                asp-items="ViewBag.Instructors"
+                                class="form-select admin-select-source"
+                                tabindex="-1"
+                                aria-hidden="true">
+                            <option value="">None selected</option>
+                        </select>
+                        <button type="button"
+                                class="admin-select-trigger"
+                                role="combobox"
+                                aria-labelledby="instructor-select-label"
+                                aria-haspopup="listbox"
+                                aria-expanded="false"
+                                aria-controls="instructor-select-options">
+                            <span data-select-value></span>
+                            <span class="admin-select-caret" aria-hidden="true"></span>
+                        </button>
+                        <div class="admin-select-menu"
+                             id="instructor-select-options"
+                             role="listbox"
+                             tabindex="-1"
+                             hidden></div>
+                    </div>
+                    <span asp-validation-for="InstructorId" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Price" class="form-label">Price</label>
+                        <input asp-for="Price"
+                               type="number"
+                               step="0.01"
+                               min="0"
+                               class="form-control" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Duration" class="form-label">Duration</label>
+                        <input asp-for="Duration"
+                               class="form-control"
+                               placeholder="Example: 1.5 hours" />
+                        <span asp-validation-for="Duration" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="StudentCount" class="form-label">Number of Students</label>
+                        <input asp-for="StudentCount"
+                               type="number"
+                               min="0"
+                               class="form-control" />
+                        <span asp-validation-for="StudentCount" class="text-danger"></span>
+                    </div>
+                </div>
+
+                
+
+                <div class="mb-3">
+                    <label asp-for="SortOrder" class="form-label">Display Order</label>
+                    <input asp-for="SortOrder" type="number" class="form-control" />
+                    <span asp-validation-for="SortOrder" class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">
+                        Visible on website
+                    </label>
+                </div>
+
+                <div class="admin-form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a asp-area="Admin"
+                   asp-controller="Courses"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    
+}

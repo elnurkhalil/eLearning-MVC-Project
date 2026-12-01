@@ -1,0 +1,53 @@
+@model eLearning_MVC.ViewModels.Admin.Contact.FooterContactViewModel
+@{
+    ViewData["Title"] = "Contact";
+    ViewData["AdminSection"] = "contact";
+}
+<div class="studio-heading admin-page-heading"><h1>Footer contact</h1></div>
+<div class="card admin-form-card">
+    <div class="card-body">
+        @if (TempData["ContactSaved"] is string saved)
+        {
+            <p role="status">@saved</p>
+        }
+        <form class="admin-form" asp-action="Index" method="post" novalidate>
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"></label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <h2 class="h5">Social links</h2>
+            <div class="mb-3">
+                <label asp-for="Twitter" class="form-label">Twitter URL (optional)</label>
+                <input asp-for="Twitter" class="form-control" type="url" />
+                <span asp-validation-for="Twitter" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Facebook" class="form-label">Facebook URL (optional)</label>
+                <input asp-for="Facebook" class="form-control" type="url" />
+                <span asp-validation-for="Facebook" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="YouTube" class="form-label">YouTube URL (optional)</label>
+                <input asp-for="YouTube" class="form-control" type="url" />
+                <span asp-validation-for="YouTube" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="LinkedIn" class="form-label">LinkedIn URL (optional)</label>
+                <input asp-for="LinkedIn" class="form-control" type="url" />
+                <span asp-validation-for="LinkedIn" class="text-danger"></span>
+            </div>
+            <button class="btn btn-primary" type="submit">Save changes</button>
+        </form>
+    </div>
+</div>

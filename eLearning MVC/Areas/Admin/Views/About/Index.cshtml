@@ -1,0 +1,99 @@
+@model eLearning_MVC.Models.AboutSection
+
+@{
+    ViewData["Title"] = "About Us";
+    var isPublished = Model.Id != 0 && Model.IsActive;
+}
+
+<div class="container-fluid">
+    <div class="studio-heading admin-page-heading">
+        <div>
+            <span class="eyebrow">HOMEPAGE</span>
+            <h1>About Us<span>.</span></h1>
+            <p>@(isPublished ? "This section is visible on the homepage." : "This section is hidden from the homepage.")</p>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="card admin-form-card">
+        <div class="card-body">
+            <form novalidate class="admin-form" asp-area="Admin"
+                  asp-controller="About"
+                  asp-action="Index"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+                <input asp-for="Id" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Subtitle" class="form-label">Subtitle</label>
+                    <input asp-for="Subtitle" class="form-control" />
+                    <span asp-validation-for="Subtitle" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label">Title</label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SecondDescription" class="form-label">Second Paragraph</label>
+                    <textarea asp-for="SecondDescription" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="SecondDescription" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="highlightLines">About Us Highlights</label>
+                    <textarea class="form-control" name="highlightLines" id="highlightLines" rows="6">@string.Join(Environment.NewLine, Model.Highlights.OrderBy(h => h.SortOrder).Select(h => h.Text))</textarea>
+                    <small>Enter one highlight per line. Remove a line to delete it.</small>
+                    @Html.ValidationMessage("highlightLines")
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ImageFile" class="form-label">Section Image</label>
+                    <input asp-for="ImageFile" type="file" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" />
+                    <span asp-validation-for="ImageFile" class="text-danger"></span>
+                    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                    {
+                        <img src="@Url.Content(Model.ImageUrl)" alt="Current image" class="mt-2" style="max-width: 320px; max-height: 180px; object-fit: cover;" />
+                    }
+                    <div class="form-text">JPG, PNG, WEBP, or GIF. Maximum file size: 5 MB.</div>
+                </div>
+
+                
+
+                <div class="form-check mb-4">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">
+                        Show this section on the website
+                    </label>
+                </div>
+
+                <div class="admin-form-actions">
+                    <button type="submit" class="btn btn-primary">@(Model.Id == 0 ? "Add About Us" : "Save Changes")</button>
+                </div>
+            </form>
+            @if (isPublished)
+            {
+                <form asp-action="Hide" method="post" class="mt-3">
+                    <button type="submit" class="btn btn-outline-danger">Remove from website</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>

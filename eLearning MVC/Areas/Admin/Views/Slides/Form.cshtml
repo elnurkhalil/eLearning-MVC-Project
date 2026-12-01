@@ -1,0 +1,66 @@
+@model HomeSlide
+
+@{
+    var formAction = ViewData["FormAction"]?.ToString() ?? "Create";
+    var isEdit = formAction == "Edit";
+    ViewData["Title"] = isEdit ? "Edit Slide" : "Add Slide";
+    ViewData["AdminSection"] = "slides";
+}
+
+<div class="studio-heading">
+    <div>
+        <span class="eyebrow">HOMEPAGE</span>
+        <h1>@ViewData["Title"]<span>.</span></h1>
+        <p>Edit the slide content and review the image before saving.</p>
+    </div>
+    <a asp-action="Index" class="secondary-button">← Back to Slides</a>
+</div>
+
+<section class="studio-card admin-form-card">
+    <form novalidate class="admin-form" asp-action="@formAction" method="post" enctype="multipart/form-data">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Subtitle" class="form-label">Eyebrow</label>
+            <input asp-for="Subtitle" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageFile" class="form-label">Slide Image</label>
+            <input asp-for="ImageFile" required="@(Model.Id == 0)" type="file" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif" />
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Url.Content(Model.ImageUrl)" alt="Current image" class="mt-2" style="max-width: 320px; max-height: 180px; object-fit: cover;" />
+            }
+            <div class="form-text">JPG, PNG, WEBP, or GIF. Maximum file size: 5 MB.</div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SortOrder" class="form-label">Display Order</label>
+            <input asp-for="SortOrder" class="form-control" type="number" />
+        </div>
+
+        <div class="form-check mb-4">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label">Visible on website</label>
+        </div>
+
+        <div class="admin-form-actions">
+            <button type="submit" class="primary-button">Save Changes</button>
+            <a asp-action="Index" class="secondary-button">Cancel</a>
+        </div>
+    </form>
+</section>

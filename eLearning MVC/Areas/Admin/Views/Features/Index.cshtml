@@ -1,0 +1,79 @@
+@model IEnumerable<eLearning_MVC.Models.HomeFeature>
+
+@{
+    ViewData["Title"] = "Homepage Cards";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-1">Homepage Cards</h1>
+            <p class="text-muted mb-0">Cards below the homepage slider</p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Features"
+           asp-action="Create"
+           class="btn btn-primary">
+            Add Feature Card
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Title</th>
+                        <th>Icon</th>
+                        <th>Active</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var feature in Model)
+                    {
+                        <tr>
+                            <td>@feature.SortOrder</td>
+                            <td>@feature.Title</td>
+                            <td><i class="@eLearning_MVC.Helpers.Icons.FeatureIcons.GetCssClass(feature.IconCssClass) fa-2x text-primary" aria-hidden="true"></i></td>
+                            <td>
+                                @if (feature.IsActive)
+                                {
+                                    <span class="badge bg-success">Yes</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">No</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-area="Admin"
+                                   asp-controller="Features"
+                                   asp-action="Edit"
+                                   asp-route-id="@feature.Id"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
+
+                                <form novalidate asp-area="Admin"
+                                      asp-controller="Features"
+                                      asp-action="Delete"
+                                      asp-route-id="@feature.Id"
+                                      method="post"
+                                      class="d-inline"
+                                      data-confirm-delete data-confirm-message="Delete this feature card?">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

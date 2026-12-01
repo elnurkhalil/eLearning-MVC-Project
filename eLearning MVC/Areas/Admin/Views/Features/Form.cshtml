@@ -1,0 +1,38 @@
+@model eLearning_MVC.Models.HomeFeature
+@using eLearning_MVC.Helpers.Icons
+@{
+    var isEdit = Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Edit Feature Card" : "New Feature Card";
+    ViewData["AdminSection"] = "features";
+}
+<div class="studio-heading">
+    <div><span class="eyebrow">HOMEPAGE CARDS</span><h1>@ViewData["Title"]<span>.</span></h1><p>Choose an icon for your feature card.</p></div>
+    <a asp-action="Index" class="secondary-button">← Back to Feature Cards</a>
+</div>
+<section class="studio-card admin-form-card">
+    <form novalidate class="admin-form" asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="All" class="text-danger mb-3" role="alert"></div>
+        <div class="mb-3"><label asp-for="Title" class="form-label">Title</label><input asp-for="Title" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Description" class="form-label">Description</label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div>
+        <div class="mb-3">
+            <label asp-for="IconCssClass" class="form-label">Icon</label>
+            <select asp-for="IconCssClass" class="form-select" data-feature-icon required>
+                @foreach (var icon in FeatureIcons.Options)
+                {
+                    <option value="@icon.Key">@icon.Value</option>
+                }
+            </select>
+            <span asp-validation-for="IconCssClass" class="text-danger"></span>
+            <div class="feature-image-preview" aria-label="Icon preview">
+                <i class="@FeatureIcons.GetCssClass(Model.IconCssClass) fa-3x text-primary" data-feature-icon-preview aria-hidden="true"></i>
+            </div>
+        </div>
+        <div class="mb-3"><label asp-for="SortOrder" class="form-label">Display order</label><input asp-for="SortOrder" type="number" class="form-control" /></div>
+        <div class="form-check mb-4"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label">Visible on website</label></div>
+        <div class="admin-form-actions"><button type="submit" class="btn btn-primary">Save Changes</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+    </form>
+</section>
+@section Scripts {
+    <script src="~/js/feature-icons.js" asp-append-version="true"></script>
+}
