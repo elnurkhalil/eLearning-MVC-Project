@@ -1,0 +1,4 @@
+@model int?
+@{ ViewData["Title"] = "Courses"; }
+@await Component.InvokeAsync("Catalog", new { categoryId = Model })
+@await Component.InvokeAsync("Testimonial")

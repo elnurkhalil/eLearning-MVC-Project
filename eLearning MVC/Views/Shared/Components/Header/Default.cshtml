@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+        <h2 class="m-0 text-primary">
+            <i class="fa fa-book me-3"></i>eLEARNING
+        </h2>
+    </a>
+
+    <button type="button"
+            class="navbar-toggler me-4"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse"
+            aria-expanded="false"
+            aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="nav-item nav-link">Home</a>
+            <a asp-area="" asp-controller="Courses" asp-action="Index" class="nav-item nav-link">Courses</a>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form novalidate asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                    <button type="submit" class="nav-link border-0 bg-transparent">Sign Out</button>
+                </form>
+            }
+            else
+            {
+                <a asp-area="" asp-controller="Account" asp-action="Login" class="nav-item nav-link">Login</a>
+                <a asp-area="" asp-controller="Account" asp-action="Register" class="btn btn-primary py-3 px-4 my-2 my-lg-0">
+                    Register <i class="fa fa-arrow-right ms-3"></i>
+                </a>
+            }
+        </div>
+    </div>
+</nav>
